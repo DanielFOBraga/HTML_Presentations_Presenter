@@ -54,8 +54,12 @@
       </section>
 
       <section class="pane pane-notes">
-        <p class="eyebrow">Notas do orador</p>
-        <div id="notes" class="notes"></div>
+        <div class="notes-head">
+          <p class="eyebrow">Notas do orador</p>
+          <span id="notes-status" class="notes-status" aria-live="polite"></span>
+        </div>
+        <textarea id="notes" class="notes" spellcheck="true"
+          placeholder="Sem notas para este slide. Clique aqui para escrever — fica guardado automaticamente."></textarea>
       </section>
     </aside>
   </main>

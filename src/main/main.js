@@ -8,6 +8,7 @@ const bundle = require('../core/bundle');
 const transform = require('../core/transform');
 const unpack = require('../core/unpack');
 const { exportClean } = require('../core/export-clean');
+const notes = require('../core/notes');
 const server = require('./server');
 const windows = require('./windows');
 
@@ -311,6 +312,35 @@ function registerIpc() {
       if (win && !win.isDestroyed()) win.webContents.send('deck:reload', payload);
     }
   });
+
+  // Notas do orador editadas na app: ficheiro <nome>.notas.json ao lado do
+  // deck. O caminho sai sempre da sessão, nunca do que a janela mandar.
+  ipcMain.handle('notes:load', (_event, deckNotes, labels) => {
+    if (!session) return null;
+    const saved = notes.read(session.filePath);
+    return {
+      ...notes.merge(Array.isArray(deckNotes) ? deckNotes : [], Array.isArray(labels) ? labels : [], saved),
+      file: notes.sidecarPath(session.filePath),
+    };
+  });
+
+  const saveNote = (key, text) => {
+    if (!session) return { ok: false, reason: 'Não há apresentação aberta.' };
+    if (typeof key !== 'string' || !key) return { ok: false, reason: 'Slide desconhecido.' };
+    try {
+      notes.save(session.filePath, key, typeof text === 'string' ? text : null);
+      return { ok: true };
+    } catch (err) {
+      console.error('[notas] não foi possível gravar:', err);
+      return { ok: false, reason: `Não foi possível guardar as notas: ${err.message}` };
+    }
+  };
+
+  ipcMain.handle('notes:save', (_event, key, text) => saveNote(key, text));
+
+  // Versão síncrona para quando a janela está a fechar: assim a última
+  // alteração fica gravada antes de a janela desaparecer.
+  ipcMain.on('notes:saveSync', (event, key, text) => { event.returnValue = saveNote(key, text); });
 
   ipcMain.handle('display:move', () => {
     if (!session || !session.displayWin || session.displayWin.isDestroyed()) return false;

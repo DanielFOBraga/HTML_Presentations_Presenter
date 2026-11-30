@@ -132,20 +132,32 @@
 /* ------------------------------------------------------------------- notas */
 
 .pane-notes { min-height: 0; }
+.notes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex: none; }
+.notes-status { font-size: 12px; color: var(--fg-subtle); transition: opacity 0.4s; }
+.notes-status.ok { color: var(--ok); }
+.notes-status.error { color: var(--warn); }
+.notes-status.fade { opacity: 0; }
+
 .notes {
   flex: 1;
   min-height: 0;
+  width: 100%;
+  resize: none;
   overflow-y: auto;
   background: var(--bg-elev);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
   padding: 16px 18px;
+  font: inherit;
   font-size: 16px;
   line-height: 1.62;
   white-space: pre-wrap;
   color: #ded9ee;
+  outline: none;
 }
-.notes.empty { color: var(--fg-subtle); font-style: italic; font-size: 14px; }
+.notes::placeholder { color: var(--fg-subtle); font-style: italic; font-size: 14px; }
+.notes:hover { border-color: var(--line); }
+.notes:focus { border-color: var(--accent); }
 
 /* ---------------------------------------------------------------- grelha */
 

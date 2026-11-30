@@ -83,6 +83,26 @@ apresentador (lista **Percurso** na barra de cima). As duas janelas recarregam
 juntas e ficam no mesmo slide. O seletor desenhado na capa do próprio deck fica
 escondido, porque a escolha passa a ser feita na app.
 
+### Notas do orador
+
+As notas escrevem-se diretamente na vista do apresentador: clique na caixa
+**Notas do orador** e escreva. Gravam sozinhas (o indicador mostra
+*Guardado*), e também ao mudar de slide, ao sair da caixa e ao terminar.
+
+- Ficam num ficheiro ao lado da apresentação, `<nome>.notas.json`. O `.html`
+  original não é alterado; para levar as notas para outro computador, copie
+  também este ficheiro.
+- Cada nota está associada ao nome do slide (`data-label` ou o título), não à
+  posição — continua no sítio certo com percursos ou se o deck for gerado de
+  novo com os slides noutra ordem.
+- Notas que já venham no deck aparecem na caixa e podem ser alteradas; a versão
+  da app passa a valer (se o texto voltar a ficar igual ao do deck, sai do
+  ficheiro).
+- Para preparar as notas antes, basta iniciar a apresentação só com o portátil.
+- Com o cursor nas notas, as setas e o `Espaço` servem para escrever. `Esc` sai
+  da caixa; `PageDown`/`PageUp` (o que os comandos de apresentação enviam)
+  continuam a mudar de slide; `Ctrl`+`S` grava já.
+
 ### Teclas no modo apresentador
 
 | Tecla | Ação |
@@ -152,6 +172,7 @@ src/
     transform.js    esconder a barra lateral; injetar o agente
     unpack.js       extrair os recursos para cache, uma vez por ficheiro
     export-clean.js a exportação, ponta a ponta
+    notes.js        notas do orador editadas na app (<nome>.notas.json)
   renderer/    interface (HTML/CSS/JS), toda em português
     launcher/    ecrã inicial
     presenter/   slide atual + seguinte + notas + cronómetro + grelha
@@ -172,6 +193,12 @@ Documentação técnica em [`docs/`](docs/):
 ---
 
 ## Histórico
+
+### 1.2.0
+
+- **Notas do orador editáveis.** A caixa de notas da vista do apresentador
+  passa a aceitar texto, com gravação automática num ficheiro
+  `<nome>.notas.json` ao lado da apresentação. O HTML não é alterado.
 
 ### 1.1.0
 
